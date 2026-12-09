@@ -1,7 +1,7 @@
 ---
 name: print-doc
-description: Exporte en PDF n'importe quelle page de la web app (document, deck, page du wiki). À utiliser dès que l'utilisateur veut imprimer ou exporter une page en PDF, et pour vérifier un changement de mise en page à l'impression.
-argument-hint: <route> <fichier-de-sortie.pdf>
+description: Exporte en PDF n'importe quelle page de la web app (document, deck, page du wiki), en entier ou seulement certaines pages. À utiliser dès que l'utilisateur veut imprimer ou exporter une page en PDF, et pour vérifier un changement de mise en page à l'impression.
+argument-hint: <route> <fichier-de-sortie.pdf> [--pages 1-3,16]
 allowed-tools: Bash, Read, Glob
 ---
 
@@ -20,6 +20,19 @@ node .claude/skills/print-doc/print-doc.js \
   "/1-Projects/refonte-site/documents/Note-de-cadrage/" \
   "1-Projects/refonte-site/documents/Note de cadrage.pdf"
 ```
+
+## N'imprimer que certaines pages
+
+L'option `--pages` limite l'export aux pages demandées, numéros ou plages séparés par des virgules.
+
+```bash
+node .claude/skills/print-doc/print-doc.js \
+  "/1-Projects/refonte-site/documents/Deck-de-lancement/" \
+  ~/Downloads/slide-4.pdf --pages 4
+```
+
+Dans un deck, une slide occupe une page, et son numéro de page est son rang dans le deck.
+Un extrait se dépose là où l'utilisateur le demande, Téléchargements par défaut, jamais à la place du PDF complet rangé à côté de sa source.
 
 ## Où trouver la route et où déposer le PDF
 

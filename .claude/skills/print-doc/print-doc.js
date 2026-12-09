@@ -13,9 +13,17 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../../..");
 const WEB_DIR = resolve(REPO_ROOT, "web");
 
-const [route, outArg] = process.argv.slice(2);
+// Optional `--pages <ranges>` (e.g. `16`, `1-3,16`): only those pages are printed.
+const args = process.argv.slice(2);
+const pagesIndex = args.indexOf("--pages");
+const pageRanges = pagesIndex >= 0 ? args.splice(pagesIndex, 2)[1] : undefined;
+if (pagesIndex >= 0 && !/^\d+(-\d+)?(,\s*\d+(-\d+)?)*$/.test(pageRanges ?? "")) {
+  console.error("--pages expects page numbers or ranges, e.g. 16 or 1-3,16");
+  process.exit(1);
+}
+const [route, outArg] = args;
 if (!route || !outArg) {
-  console.error("Usage: node print-doc.js <route> <output.pdf>");
+  console.error("Usage: node print-doc.js <route> <output.pdf> [--pages 1-3,16]");
   console.error("  e.g. node print-doc.js /1-Projects/website-redesign/documents/scoping-note/ \\");
   console.error("         1-Projects/website-redesign/documents/scoping-note.pdf");
   process.exit(1);
@@ -160,6 +168,7 @@ try {
     printBackground: true,
     margin: { top: "0", bottom: "0", left: "0", right: "0" },
     ...(deck ? { preferCSSPageSize: true } : { format: "A4" }),
+    ...(pageRanges ? { pageRanges } : {}),
   });
   console.log(`PDF written: ${outFile}`);
 } finally {

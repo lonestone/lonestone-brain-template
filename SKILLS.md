@@ -125,13 +125,13 @@ Une skill s'ajoute en déposant son dossier `.claude/skills/<nom>/SKILL.md`. Ce 
 <summary class="cursor-pointer list-none px-4 py-3 hover:bg-zinc-50"><div class="flex flex-wrap items-center gap-2"><strong class="text-base font-semibold text-zinc-900">print-doc</strong></div><p class="mt-1 text-sm font-normal text-zinc-500">Exporte en PDF n'importe quelle page de la web app.</p></summary>
 <div class="border-t border-zinc-200 bg-zinc-50 px-5 py-4">
 
-- **Rôle** : imprime une route de la web app en PDF avec Playwright, en A4 pour un document ou une page du wiki, au format 16:9 du deck pour des slides.
+- **Rôle** : imprime une route de la web app en PDF avec Playwright, en A4 pour un document ou une page du wiki, au format 16:9 du deck pour des slides, en entier ou seulement certaines pages (`--pages`).
 - **Déclenchement** : à la demande de l'utilisateur, ou en fin de **[skill "write-document"](#write-document)** et **[skill "build-slides"](#build-slides)**. Aussi pour vérifier tout changement de mise en page à l'impression.
 - **Étapes** :
   1. Trouver Playwright (skill, skills voisines, `web/node_modules`)
   2. Réutiliser le serveur de dev s'il répond, sinon construire puis lancer un `astro preview`
   3. Charger la route, attendre images et schémas Mermaid, détecter un deck
-  4. Imprimer avec les fonds, au format de la page
+  4. Imprimer avec les fonds, au format de la page, en se limitant aux pages demandées
 - **Skills utilisées** : aucune.
 - **Sortie** : fichier PDF à côté de la source.
 
