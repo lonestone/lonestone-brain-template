@@ -20,6 +20,24 @@ import {
 } from "./wiki";
 import { SKIP_DIRS, ROOT_SKIP_DIRS, PARA_ROOTS, isHiddenFile } from "./wiki-config";
 
+// MDX comments, `{/* ... */}`, render as nothing, as they do once compiled. `marked` reads code
+// blocks and inline code first, so a comment written inside code is still shown.
+// A block comment opens a line, an inline one sits anywhere in the text.
+const MDX_COMMENT = /^\{\/\*[\s\S]*?\*\/\}/;
+const MDX_COMMENT_START = { block: /^\{\/\*/m, inline: /\{\/\*/ };
+marked.use({
+  extensions: (["block", "inline"] as const).map((level) => ({
+    name: `mdxComment${level}`,
+    level,
+    start: (src: string) => src.match(MDX_COMMENT_START[level])?.index,
+    tokenizer: (src: string) => {
+      const match = MDX_COMMENT.exec(src);
+      return match ? { type: `mdxComment${level}`, raw: match[0] } : undefined;
+    },
+    renderer: () => "",
+  })),
+});
+
 const REPO_ROOT = path.resolve(process.cwd(), "..");
 
 // Repo-root folders served at the app root. A relative asset path that resolves under one of
