@@ -150,7 +150,7 @@ information straight into the sentence.
 
 Three uses of the colon stay acceptable:
 
-- **A real enumeration.** « On propose trois options : A, B, C. »
+- **A real enumeration.** « On propose ces options : A, B, C. », without announcing how many items follow (« trois options »).
 - **A narrative reveal.** « L’an dernier, une de mes meilleures décisions business a été de
   participer à un dîner : la French Tech Night. » The colon sets up a punch, it does not drop a
   rhetorical label.
