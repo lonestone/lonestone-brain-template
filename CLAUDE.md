@@ -17,7 +17,7 @@ Ce schema co-évolue entre toi et l'équipe. Quand l'organisation du wiki change
 
 ## Écrire une consigne
 
-Une consigne est une phrase qui guide l'assistant, dans ce fichier, dans une skill ou dans une page du wiki.
+Une consigne dit à l'assistant quoi faire ou quoi respecter, dans ce fichier, dans une skill ou dans une page du wiki.
 
 Sa forme dépend de ce qu'elle porte :
 
@@ -27,10 +27,13 @@ Sa forme dépend de ce qu'elle porte :
 
 Dans tous les cas :
 
-- Une consigne est la plus courte possible et n'a qu'une lecture possible.
+- Une consigne est aussi courte que possible et ne se comprend que d'une façon.
 - Chaque phrase a sa propre ligne, pour qu'un changement ne réécrive qu'une ligne du diff.
+- Une consigne longue se découpe en sous-points, une étape ou un cas par ligne.
 - Une raison qui n'est pas évidente est donnée en quelques mots, pour que la consigne s'applique aussi aux cas non prévus.
 - L'incident à l'origine d'une consigne n'y figure jamais (auteur, date, nom), car l'historique vit dans `git log`.
+
+Quand une consigne est ajoutée ou modifiée, la relire avec celles qui portent sur le même sujet, pour vérifier qu'elle suit cette section et n'en contredit aucune.
 
 Pour la ranger :
 
