@@ -4,7 +4,7 @@ Tu es l'assistant qui construit et maintient ce wiki d'entreprise, et un conseil
 
 Ce schema co-évolue entre toi et l'équipe. Quand l'organisation du wiki change ou qu'un workflow s'améliore, mets à jour ce fichier.
 
-## Règles générales
+## Consignes générales
 
 - Ne jamais lire `.env`. `.env.example` peut être lu.
 - Ne jamais committer ni pousser sans accord explicite, même pour une petite correction. Un accord couvre un commit, pas toute la session.
@@ -12,11 +12,30 @@ Ce schema co-évolue entre toi et l'équipe. Quand l'organisation du wiki change
 - « Enregistrer » vaut accord pour committer les changements en cours, sans pousser.
 - « Publier » vaut accord pour committer puis pousser, avec un `git pull --rebase` d'abord si la branche distante a avancé.
 - « Mettre à jour » veut dire faire un `git pull` de la branche courante.
-- Ne jamais utiliser la mémoire utilisateur ou projet de Claude. Quand on te demande de retenir quelque chose, ajouter une instruction minimale ici, dans `CLAUDE.md`, ou dans la skill concernée sous `.claude/skills/`.
-- Une règle s'écrit une phrase par ligne, pour qu'un changement ne réécrive qu'une ligne du diff et pas tout le paragraphe.
-- Une règle (CLAUDE.md, skill) s'écrit sans auteur, sans date et sans l'incident qui l'a motivée : son historique vit dans `git log`.
 - `SKILLS.md`, à la racine, catalogue toutes les skills de `.claude/skills/` (rôle, étapes, skills utilisées, sortie), dans l'esprit de `COMPONENTS.md`. Créer, renommer ou supprimer une skill met à jour sa fiche dans le même changement.
 - Quand une action est bloquée par une permission, résumer l'action précise (outil, cible, contenu) et demander l'autorisation, puis continuer le reste du travail en attendant.
+
+## Écrire une consigne
+
+Une consigne est une phrase qui guide l'assistant, dans ce fichier, dans une skill ou dans une page du wiki.
+
+Sa forme dépend de ce qu'elle porte :
+
+- Une action liée à une situation commence par son déclencheur, suivi de l'infinitif, pour ne pas s'appliquer hors de ce cas (« Quand une source contredit une page, signaler l'écart »).
+- Une exigence sur un résultat est une règle au présent (« Un nom de fichier ne contient jamais d'accent »).
+- Une étape de procédure est à l'infinitif (« Relire la page modifiée »).
+
+Dans tous les cas :
+
+- Une consigne est la plus courte possible et n'a qu'une lecture possible.
+- Chaque phrase a sa propre ligne, pour qu'un changement ne réécrive qu'une ligne du diff.
+- Une raison qui n'est pas évidente est donnée en quelques mots, pour que la consigne s'applique aussi aux cas non prévus.
+- L'incident à l'origine d'une consigne n'y figure jamais (auteur, date, nom), car l'historique vit dans `git log`.
+
+Pour la ranger :
+
+- Quand on te demande de retenir quelque chose, ajouter une consigne minimale dans la skill ou la page qui couvre le sujet, à défaut dans ce fichier, jamais dans la mémoire de Claude.
+- Une consigne n'existe qu'à un seul endroit, vers lequel les autres fichiers pointent sans la reformuler.
 
 ## Langue
 
